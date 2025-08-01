@@ -1,0 +1,77 @@
+Erstelle eine vollständige KI-Trading-Webanwendung mit den folgenden Spezifikationen:
+
+---------------------------------
+🔹 NAME DER APP:
+"KI Trading Hub"
+
+---------------------------------
+🔹 TECH STACK:
+- Frontend: HTML, CSS, JavaScript (modernes UI)
+- Backend: Node.js + Express (für API-Proxy)
+- Styling: CSS (Dark Mode, responsive)
+- Charts: Chart.js
+- Datenquellen: Yahoo Finance API oder Finnhub API (kostenlos)
+- KI: OpenAI GPT-4 oder GPT-3.5 (über OpenAI API-Key)
+
+---------------------------------
+🔹 FEATURES:
+1. **Dashboard-Hub**
+   - Startseite zeigt:
+     - Eingabefeld für Ticker (z. B. AAPL, TSLA)
+     - Button „Analysieren“
+     - Chart mit Kursentwicklung (letzte 24 Stunden)
+     - Aktueller Preis, Veränderung in %
+     - Kurze KI-Zusammenfassung des Trends
+   - Seitliches Menü (Hub):
+     - „Home“
+     - „Analysen-Historie“
+     - „Einstellungen“ (API-Key-Eingabe)
+
+2. **KI-Analyse**
+   - Wenn der Nutzer einen Ticker eingibt:
+     - Hole aktuelle Kursdaten über API.
+     - Frage die OpenAI API:
+       - Analysiere die Kursdaten.
+       - Gib eine Prognose für:
+         - Kurzfristig (1–2 Tage)
+         - Mittelfristig (1–2 Wochen)
+       - Handlungsempfehlung: Long, Short oder Halten.
+     - Zeige die Antwort in einem **Chatbereich**, der die Historie speichert.
+
+3. **Auto-Update**
+   - Aktualisiere Kursdaten und Chart **automatisch alle 60 Sekunden**, ohne Seite neu zu laden.
+
+4. **Chat-Historie**
+   - Jede Analyse wird in einer Liste gespeichert.
+   - Nutzer kann alte Analysen ansehen.
+
+5. **API-Key-Handling**
+   - Eingabefeld für OpenAI API-Key im Einstellungsbereich.
+   - Speichere Key sicher in `localStorage`.
+   - Backend darf Key nicht hardcoden.
+
+6. **Design**
+   - Dark Mode Theme:
+     - Hintergrund: #111, Container: #1f1f1f, Text: #fff
+     - Grüne Werte für Anstieg, rote für Verlust
+   - Responsiv für Desktop & Mobile
+   - Saubere Fonts (Roboto oder Inter)
+
+---------------------------------
+🔹 TECHNISCHE UMSETZUNG:
+- Dateien:
+  - `index.html`: Grundstruktur mit Navigation, Dashboard, Chatbereich
+  - `style.css`: Dark Mode Styling
+  - `script.js`: Frontend-Logik (Fetch, Charts, Auto-Update)
+  - `server.js`: Node.js Express Backend (Proxy für API)
+  - `package.json`: für Express, node-fetch
+- Verwende Chart.js für Charts.
+- Verwende `fetch()` für API-Abfragen im Frontend.
+- KI-Anfragen gehen über `/analyze` Endpoint auf dem Server:
+  - Dieser ruft OpenAI API an (mit Key aus Replit Secrets).
+- Erkläre am Ende:
+  - Wie man den OpenAI API-Key in Replit Secrets hinzufügt (`OPENAI_API_KEY`).
+  - Wie man das Projekt startet: `npm install` → `npm run start`.
+
+---------------------------------
+Starte jetzt mit dem vollständigen Code für alle Dateien in einem Replit-Projekt.
